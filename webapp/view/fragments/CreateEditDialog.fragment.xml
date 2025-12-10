@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="createEditDialog" title="{viewModel>/dialogTitle}" contentWidth="500px" draggable="true" resizable="true" >
+        <content>
+            <VBox id="dialogBox" class="sapUiMediumMargin">
+                <Label id="docLabel" text="Customer Number:"/>
+                <Input  id="documentInput" value="{Id}" maxLength="8" enabled="{viewModel>/isCreate}" type="Number"/>
+                
+                <Label id="orgLabel" text="Name of the customer:"/>
+                <Input id="orgInput" value="{Name}" maxLength="25" />
+                
+            
+                <Label id="docTypeLabel" text="Street Name:"/>
+                <Input id="docTypeInput" value="{Street}" maxLength="30"/>
+                
+                <Label id="vendorLabel" text="Postal Code:"/>
+                <Input id="vendorInput" value="{Postcode}" maxLength="10"/>
+
+                <Label id="cityLabel" text="City:"/>
+                <Input id="cityInput" value="{City}" maxLength="25"/>
+                
+                <Label id="exchangeLabel" text="Country:"/>
+                <Input id="exchangeInput" value="{Country}" maxLength="4"/>
+                
+                
+                <Label id="supplierLabel" text="Telephone Number:"/>
+                <Input id="supplierInput" value="{Telephone}" maxLength="12" type="Number"/>
+
+                <Label id="ctypeLabel" text="Customer type:"/>
+                <Input id="ctypeInput" value="{Custtype}" maxLength="1"/>
+
+                <Label id="emailLabel" text="Email:"/>
+                <Input id="emailInput" value="{Email}" maxLength="40"/>
+
+                
+            </VBox>
+        </content>
+        <beginButton>
+            <Button id="saveBtn" text="{viewModel>/saveButtonText}" press=".onSavePress" type="Emphasized"/>
+        </beginButton>
+        <endButton>
+            <Button id="cancelBtn" text="Cancel" press=".onCancelPress"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

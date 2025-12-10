@@ -1,0 +1,69 @@
+<mvc:View controllerName="com.capgemini.trvl.z2054trvlfinal.controller.Customer"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+        <Panel >
+            <Table id="customerTable"
+                   items="{/customerSet}"
+                   growing="true"
+                   inset="true"
+                   growingThreshold="5"
+                   mode="MultiSelect"
+                   selectionChange=".onSelectionChange">
+                <headerToolbar>
+                    <Toolbar id='toolBar'>
+                        <Title id="title" text="Customers Info" level="H2" />
+                        <ToolbarSpacer id="toolbarSpacer"/>
+                        <Button id="createButton" text="Create" icon="sap-icon://add" press=".onCreatePress" type="Accept"/>
+                        <Button id="editButton" text="Edit" icon="sap-icon://edit" press=".onEditPress" type="Attention" enabled="false"/>
+                        <Button id="deleteButton" text="Delete" icon="sap-icon://delete" press=".onDeletePress" enabled="false" type="Reject"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id='column1'>
+                        <Text id='text1' text="Customer Number"/>
+                    </Column>
+                    <Column id='column2'>
+                        <Text id='text2' text="Name of the customer"/>
+                    </Column>
+                    <Column id='column3'>
+                        <Text id='text3' text="Street Name"/>
+                    </Column>
+                    <Column id='column4'>
+                        <Text id='text4' text="Postal Code of customer"/>
+                    </Column>
+                    <Column id='column5'>
+                        <Text id='text5' text="City"/>
+                    </Column>
+                    <Column id='column6'>
+                        <Text id='text6' text="Country Code"/>
+                    </Column>
+                    <Column id='column7'>
+                        <Text id='text7' text="Telephone number"/>
+                    </Column>
+                    <Column id='column8'>
+                        <Text id='text8' text="Customer type"/>
+                    </Column>
+                    <Column >
+                    <Text text="Email Address"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="columnListItems" type="Navigation" press=".onPress">
+                        <Text id="Ctext1" text="{Id}"/>
+                        <Text id="Ctext9" text="{Name}"/>
+                        <Text id="Ctext2" text="{Street}"/>
+                        <Text id="Ctext3" text="{Postcode}"/>
+                        <Text id="Ctext4" text="{City}"/>
+                        <Text id="Ctext5" text="{Country}"/>
+                        <Text id="Ctext6" text="{Telephone}"/>
+                        <Text id="Ctext7" text="{Custtype}"/>
+                        <Text  text="{Email}"/>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

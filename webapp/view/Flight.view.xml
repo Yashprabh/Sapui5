@@ -1,0 +1,29 @@
+<mvc:View
+    controllerName="com.capgemini.trvl.z2054trvlfinal.controller.Flight"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <Page id="Flightpage" title="Flight" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader
+                title="{FlightDetailsModel>/Carrid}"
+                number="{FlightDetailsModel>/Price}"
+                numberUnit="{FlightDetailsModel>/Currency}"
+                intro="Connection {FlightDetailsModel>/Connid}" />
+            <Panel headerText="Flight Details:"  >
+            <VBox>
+                <Text text="Price: {FlightDetailsModel>/Price}"/>
+                <Text text="Currency: {FlightDetailsModel>/Currency}"/>
+                <Text text="Aircraft Type: {FlightDetailsModel>/Planetype}"/>
+                <Text text="Max capacity in economy: {FlightDetailsModel>/Seatsmax}"/>
+                <Text text="Occupied seats in economy class: {FlightDetailsModel>/Seatsocc}"/>
+                <Text text="Total Payment: {FlightDetailsModel>/Paymentsum}"/>
+                <Text text="Max capacity in Business class: {FlightDetailsModel>/Seatsmax}"/>
+                <Text text="Occupied seats in Business class: {FlightDetailsModel>/Seatsocc}"/>
+                
+            </VBox>
+            
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

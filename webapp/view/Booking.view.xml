@@ -1,0 +1,90 @@
+<mvc:View xmlns:form="sap.ui.layout.form" 
+    controllerName="com.capgemini.trvl.z2054trvlfinal.controller.Booking"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <Page id="itemsPage" title="Bookings" showNavButton="true" navButtonPress=".onNavBack">
+    <ObjectHeader
+            title=" {Name}"
+            icon="sap-icon://customer"
+            number="{Id}"
+            numberUnit="Customer Id">
+
+        </ObjectHeader>
+        <form:SimpleForm
+            editable="false"
+            layout="ResponsiveGridLayout"
+            labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+            adjustLabelSpan="false"
+            columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+
+            <Label text="Street Name"/>
+            <Text text="{Street}"/>
+
+            <Label text="Postal Code"/>
+            <Text text="{Postcode}"/>
+
+            <Label text="City"/>
+            <Text text="{City}"/>
+
+            <Label text="Country Code"/>
+            <Text text="{Country}"/>
+
+            <Label text="Telephone Number"/>
+            <Text text="{Telephone}"/>
+
+            <Label text="Customer Type"/>
+            <Text text="{Custtype}"/>
+
+            <Label text="Email"/>
+            <Text text="{Email}"/>
+        </form:SimpleForm>
+        <content>
+            <Table id="bookingTable"
+                   items="{/BookingSet}"
+                   headerText="{Id} Bookings"
+                   growing="true"
+                   growingThreshold="10"
+                   mode="MultiSelect">
+                <columns>
+                    <Column id="itemsColumn1">
+                        <Text id="itemsText1" text="Airline Code"/>
+                    </Column>
+                    <Column id="itemsColumn2">
+                        <Text id="itemsText2" text="Flight Connection No."/>
+                    </Column>
+                    <Column id="itemsColumn3">
+                        <Text id="itemsText3" text="Flight Date"/>
+                    </Column>
+                    <Column id="itemsColumn4">
+                        <Text id="itemsText4" text="Booking Identity No."/>
+                    </Column>
+                    <Column id="itemsColumn5">
+                        <Text id="itemsText5" text="Customer No."/>
+                    </Column>
+                    <Column id="itemsColumn6">
+                        <Text id="itemsText6" text="Customer type"/>
+                    </Column>
+                    <Column id="itemsColumn7">
+                        <Text id="itemsText7" text="Flight's Class"/>
+                    </Column>
+                    <Column ><Text text="Booking date of flight"/></Column>
+                    </columns>
+                <items>
+                    <ColumnListItem id="itemsColumnListItems" type="Navigation" press="onPress"> 
+                        <Text id="itemsCtext1" text="{filteredArray>Carrid}"/>
+                        <Text id="itemsCtext2" text="{filteredArray>Connid}"/>
+                        <Text id="itemsCtext3" text="{filteredArray>Fldate}"/>
+                        <Text id="itemsCtext4" text="{filteredArray>Bookid}"/>
+                        <Text id="itemsCtext5" text="{filteredArray>Customid}"/>
+                        <Text id="itemsCtext6" text="{filteredArray>Custtype}"/>
+                        <Text id="itemsCtext7" text="{filteredArray>Class}"/>
+                        <Text text="{filteredArray>OrderDate}"/> 
+                        
+
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

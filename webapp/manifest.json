@@ -1,0 +1,138 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.capgemini.trvl.z2054trvlfinal",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.5",
+      "toolsId": "b4fd75d5-9ed3-4801-a30e-93392425a819"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZGW2054_TRVL_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.capgemini.trvl.z2054trvlfinal.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+         "settings": {
+          "defaultBindingMode": "TwoWay",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.capgemini.trvl.z2054trvlfinal.view",
+        "async": true,
+        "viewPath": "com.capgemini.trvl.z2054trvlfinal.view"
+      },
+      "routes": [
+        {
+          "name": "RouteCustomer",
+          "pattern": ":?query:",
+          "target": [
+            "TargetCustomer"
+          ]
+        },
+        {
+          "name": "Booking",
+          "pattern": "Booking/{Id}",
+          "target": "Booking"
+        },
+        {
+        "name": "Flight",
+        "pattern": "Flight/{Carrid}/{Connid}/{Fldate}",
+        "target": "Flight"
+        }
+      ],
+      "targets": {
+        "TargetCustomer": {
+          "id": "Customer",
+          "name": "Customer"
+        },
+        "Booking":{
+          "id": "Booking",
+          "name": "Booking"
+        },
+        "Flight":{
+          "id": "Flight",
+          "name": "Flight"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.capgemini.trvl.z2054trvlfinal.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
